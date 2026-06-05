@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Discipline">
+<meta name="theme-color" content="#f5f3ff">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>My Discipline</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+/* ── LIGHT THEME (DEFAULT) ── */
+:root{
+  --bg:#f5f3ff;--bg2:#ffffff;--bg3:#ede8ff;
+  --card:#ffffff;--card2:#f0ecff;
+  --border:rgba(100,80,200,0.1);--border2:rgba(100,80,200,0.2);
+  --text:#1a1028;--text2:#4a3a7a;--muted:#9080c0;
+  --accent:#7c3aed;--accent2:#ec4899;
+  --accent-soft:rgba(124,58,237,0.1);--accent-soft2:rgba(124,58,237,0.06);
+  --success:#059669;--success-soft:rgba(5,150,105,0.1);
+  --warning:#d97706;--danger:#dc2626;
+  --shadow:0 2px 16px rgba(124,58,237,0.08);
+  --shadow2:0 4px 24px rgba(124,58,237,0.14);
+}
+
+/* ── DARK THEME ── */
+body.dark{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1028;
+  --card:rgba(255,255,255,0.05);--card2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --text:#f0f0f8;--text2:#b0a0d0;--muted:#6060a0;
+  --accent:#8b5cf6;--accent2:#ec4899;
+  --accent-soft:rgba(139,92,246,0.15);--accent-soft2:rgba(139,92,246,0.08);
+  --success:#34d399;--success-soft:rgba(52,211,153,0.1);
+  --warning:#fbbf24;--danger:#f87171;
+  --shadow:none;--shadow2:none;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes checkPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+body{min-height:100vh;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);max-width:430px;margin:0 auto;overflow-x:hidden;transition:background 0.3s,color 0.3s}
+
+/* ── ONBOARDING ── */
+#onboarding{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+.ob-header{padding:52px 24px 0;display:flex;align-items:center;gap:12px;min-height:70px}
+.ob-back{width:38px;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text2);flex-shrink:0;transition:all 0.2s}
+.ob-back:active{transform:scale(0.92)}
+.ob-dots{display:flex;gap:6px;flex:1;justify-content:center}
+.ob-dot{width:7px;height:7px;border-radius:4px;background:var(--border2);transition:all 0.3s}
+.ob-dot.active{width:22px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.ob-spacer{width:38px}
+.ob-wrap{flex:1;padding:0 28px 32px;overflow-y:auto;display:flex;flex-direction:column}
+.ob-screen{flex:1;padding-top:28px}
+.ob-icon{font-size:60px;margin-bottom:18px;display:block}
+.ob-title{font-size:28px;font-weight:900;line-height:1.2;letter-spacing:-0.5px;margin-bottom:8px;color:var(--text)}
+.ob-sub{font-size:15px;font-weight:500;color:var(--muted);line-height:1.6;margin-bottom:28px}
+.ob-btn{width:100%;padding:17px;border-radius:18px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:16px;font-family:'DM Sans',sans-serif;font-weight:800;cursor:pointer;letter-spacing:0.3px;margin-top:auto;transition:opacity 0.2s;box-shadow:0 6px 20px rgba(124,58,237,0.35)}
+.ob-btn:active{opacity:0.85}
+.ob-btn-ghost{background:var(--card2);color:var(--text2);margin-top:10px;box-shadow:none;border:1px solid var(--border)}
+.ob-input{width:100%;background:var(--card);border:2px solid var(--border);border-radius:16px;color:var(--text);font-size:18px;font-family:'DM Sans',sans-serif;font-weight:700;padding:16px 18px;outline:none;box-sizing:border-box;transition:border-color 0.2s;margin-bottom:14px;box-shadow:var(--shadow)}
+.ob-input:focus{border-color:var(--accent)}
+.ob-input::placeholder{color:var(--muted);font-weight:500}
+.ob-goals{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.ob-goal{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:2px solid var(--border);background:var(--card);cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow)}
+.ob-goal.sel{border-color:var(--accent);background:var(--accent-soft)}
+.ob-goal:active{transform:scale(0.98)}
+.ob-goal-icon{font-size:24px;width:42px;height:42px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ob-goal.sel .ob-goal-icon{background:var(--accent-soft2)}
+.ob-goal-name{font-size:14px;font-weight:800;color:var(--text)}
+.ob-goal-sub{font-size:12px;font-weight:500;color:var(--muted);margin-top:1px}
+.ob-hab-cards{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.ob-hab-card{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.ob-hab-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.ob-hab-emoji{font-size:22px;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ob-hab-name{font-size:14px;font-weight:800;color:var(--text)}
+.ob-freq-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.ob-freq-row{display:flex;gap:5px}
+.ob-freq-btn{flex:1;padding:9px 0;border-radius:9px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.ob-freq-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.ob-welcome-name{font-size:32px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px}
+.ob-hab-preview{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}
+.ob-hab-chip{padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px}
+.ob-logo-title{font-size:26px;font-weight:900;letter-spacing:-0.5px;color:var(--text);margin-bottom:3px}
+.ob-logo-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── APP ── */
+#app{display:none;padding-bottom:100px}
+.header{padding:52px 22px 20px;background:var(--bg2);border-bottom:1px solid var(--border);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(124,58,237,0.1) 0%,transparent 70%);pointer-events:none}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.app-title{font-size:28px;font-weight:900;letter-spacing:-0.5px;color:var(--text)}
+.app-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-date{font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
+.icon-btn{width:40px;height:40px;border-radius:13px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:all 0.2s;box-shadow:var(--shadow)}
+.icon-btn:active{transform:scale(0.93)}
+.pro-tag{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:1px;display:none;align-items:center}
+
+/* ── NAV ── */
+.nav{display:flex;padding:6px 12px;gap:3px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:9px 15px;border-radius:11px;border:none;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:600;background:transparent;color:var(--muted);transition:all 0.2s;white-space:nowrap;flex-shrink:0}
+.nav-btn.active{background:var(--accent-soft);color:var(--accent);font-weight:800}
+
+/* ── CONTENT ── */
+.content{padding:16px 18px}
+.view{display:none}
+.view.active{display:block;animation:fadeInUp 0.3s cubic-bezier(.22,.68,0,1.2)}
+
+/* ── QUOTE ── */
+.quote-card{background:linear-gradient(135deg,var(--accent-soft),rgba(236,72,153,0.06));border-radius:18px;padding:16px 18px;margin-bottom:14px;border:1px solid var(--border2);position:relative;overflow:hidden}
+.quote-card::after{content:'❝';position:absolute;right:12px;bottom:-6px;font-size:44px;color:var(--accent);opacity:0.12;line-height:1}
+.quote-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.6;font-style:italic;position:relative;z-index:1}
+.quote-author{font-size:11px;font-weight:700;color:var(--accent);margin-top:5px;letter-spacing:0.5px;text-transform:uppercase}
+
+/* ── LEVEL ── */
+.level-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px 14px;background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.level-icon{font-size:22px}
+.level-name{font-size:13px;font-weight:800}
+.level-sub{font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+.level-next{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto}
+
+/* ── RECAP ── */
+.recap-banner{background:linear-gradient(135deg,rgba(217,119,6,0.1),rgba(249,115,22,0.06));border-radius:14px;padding:13px 15px;margin-bottom:14px;border:1px solid rgba(217,119,6,0.2);display:none}
+.recap-title{font-size:13px;font-weight:800;color:var(--warning);margin-bottom:2px}
+.recap-sub{font-size:12px;font-weight:500;color:var(--text2)}
+
+/* ── SCORE ── */
+.score-wrap{background:linear-gradient(135deg,#4c1d95,#7c3aed);border-radius:24px;padding:24px 22px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(124,58,237,0.3)}
+body.dark .score-wrap{background:linear-gradient(135deg,#1a0f2e,#2d1060)}
+.score-wrap::after{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%)}
+.score-lbl{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:7px}
+.score-row{display:flex;align-items:flex-end;gap:4px;margin-bottom:5px}
+.score-num{font-size:68px;font-weight:900;line-height:1;letter-spacing:-3px;color:#fff;transition:all 0.4s}
+.score-unit{font-size:26px;font-weight:800;color:rgba(255,255,255,0.5);margin-bottom:7px}
+.score-sub{font-size:13px;font-weight:500;color:rgba(255,255,255,0.6);margin-bottom:13px}
+.track{height:5px;background:rgba(255,255,255,0.15);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px;transition:width 0.7s cubic-bezier(.4,0,.2,1);background:rgba(255,255,255,0.9)}
+.streak-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);border-radius:20px;padding:6px 12px;margin-top:11px;font-size:12px;font-weight:700;color:#fff}
+.week-score-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,0.15)}
+.week-score-lbl{font-size:11px;font-weight:600;color:rgba(255,255,255,0.55)}
+.week-score-val{font-size:13px;font-weight:800;color:#fff}
+
+/* ── HABITS ── */
+.habits-section{margin-bottom:16px}
+.habit-row{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--border);cursor:pointer;width:100%;margin-bottom:8px;text-align:left;transition:all 0.2s;font-family:'DM Sans',sans-serif;box-shadow:var(--shadow)}
+.habit-row:active{transform:scale(0.98)}
+.habit-row.done{background:var(--card)}
+.habit-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--card2);transition:all 0.2s}
+.habit-info{flex:1;min-width:0}
+.habit-name{font-size:15px;font-weight:700;color:var(--text2);transition:color 0.2s;margin-bottom:5px}
+.habit-row.done .habit-name{color:var(--text);font-weight:800}
+.habit-week-track{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.habit-week-fill{height:100%;border-radius:2px;transition:width 0.5s}
+.habit-week-lbl{font-size:10px;font-weight:600;color:var(--muted);margin-top:3px}
+.habit-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.25s;font-size:13px;font-weight:900;color:#fff}
+.habit-check.pop{animation:checkPop 0.4s cubic-bezier(.22,.68,0,1.2)}
+.add-row{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:18px;border:2px dashed var(--border2);cursor:pointer;width:100%;margin-bottom:8px;color:var(--muted);font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all 0.2s;background:transparent}
+.add-plus{width:44px;height:44px;border-radius:14px;border:2px dashed var(--border2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;color:var(--muted)}
+.pro-pill{margin-left:auto;font-size:10px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:3px 10px;border-radius:20px;letter-spacing:0.5px}
+
+/* ── JOURNAL ── */
+.sec-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.journal-intro{background:linear-gradient(135deg,var(--accent-soft),rgba(236,72,153,0.05));border-radius:16px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--border2)}
+.journal-intro-title{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.journal-intro-text{font-size:13px;font-weight:500;color:var(--text2);line-height:1.6}
+.journal-wrap{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow)}
+.mood-row{display:flex;gap:5px;margin-bottom:14px;justify-content:space-between}
+.mood-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border);background:var(--card2);cursor:pointer;font-size:18px;transition:all 0.2s}
+.mood-btn.active{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.1)}
+textarea{width:100%;min-height:96px;background:var(--card2);border:1.5px solid var(--border);border-radius:13px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;font-weight:500;padding:13px 14px;outline:none;resize:vertical;line-height:1.6;box-sizing:border-box;transition:border-color 0.2s}
+textarea:focus{border-color:var(--accent)}
+.save-btn{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:800;cursor:pointer;margin-top:10px;letter-spacing:0.3px;transition:opacity 0.2s;box-shadow:0 4px 16px rgba(124,58,237,0.3)}
+.save-btn:active{opacity:0.85}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow)}
+.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.month-lbl{font-size:17px;font-weight:800;color:var(--text)}
+.arr-btn{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;color:var(--text2);transition:all 0.15s}
+.twin-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.twin-card{background:var(--card);border-radius:18px;padding:16px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow)}
+.twin-val{font-size:28px;font-weight:900;margin-bottom:3px}
+.twin-lbl{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.cal-day{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid transparent;color:var(--muted);transition:all 0.15s;position:relative}
+.cal-day.today{border-color:var(--accent);color:var(--accent)}
+.cal-day.future{color:var(--border2);cursor:default}
+.cal-day.selected{border-color:var(--accent)}
+.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);position:absolute;bottom:2px}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--muted)}
+.leg-dot{width:7px;height:7px;border-radius:2px}
+.mini-row{margin-bottom:11px}
+.mini-top{display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px}
+.mini-name{font-weight:600;color:var(--text2)}
+.mini-pct{font-weight:800}
+.mini-track{height:4px;background:var(--card2);border-radius:2px;overflow:hidden;border:1px solid var(--border)}
+.mini-fill{height:100%;border-radius:2px;transition:width 0.5s}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat-box{background:var(--card2);border-radius:15px;padding:15px;text-align:center;border:1px solid var(--border)}
+.stat-val{font-size:24px;font-weight:900;margin-bottom:3px}
+.stat-lbl{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:72px;margin-bottom:7px}
+.chart-bar{flex:1;border-radius:3px 3px 0 0;min-height:3px;transition:height 0.3s}
+.chart-labels{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--muted)}
+.j-card{border-radius:16px;padding:15px;margin-bottom:9px;background:var(--card);border:1px solid var(--border);border-left:4px solid;box-shadow:var(--shadow)}
+.j-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.j-date{font-size:13px;font-weight:800;color:var(--text)}
+.j-meta{display:flex;gap:6px;align-items:center}
+.j-text{font-size:14px;font-weight:500;color:var(--text2);line-height:1.6;font-style:italic}
+.j-mood{font-size:11px;font-weight:600;color:var(--muted);margin-top:4px}
+.detail-wrap{background:var(--accent-soft);border-radius:16px;padding:15px;border:1px solid var(--border2);margin-bottom:12px;display:none;animation:fadeIn 0.25s ease}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;margin:3px;border:1px solid var(--border);color:var(--muted)}
+.tag.done{color:#fff;border:none}
+.detail-note{font-size:13px;font-weight:500;color:var(--text2);font-style:italic;line-height:1.6;border-top:1px solid var(--border);padding-top:9px;margin-top:9px}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty-icon{font-size:44px;margin-bottom:11px}
+.empty-title{font-size:16px;font-weight:800;color:var(--text2);margin-bottom:4px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(14px);z-index:100;display:none;align-items:flex-end;justify-content:center;max-width:430px;margin:0 auto}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border-radius:24px 24px 0 0;padding:24px 22px 48px;width:100%;max-width:430px;border-top:1px solid var(--border);max-height:92vh;overflow-y:auto;animation:fadeInUp 0.3s cubic-bezier(.22,.68,0,1.2)}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:18px;color:var(--text)}
+.modal-lbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.emo{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--border);background:var(--card2);cursor:pointer;font-size:20px;transition:all 0.15s}
+.emo.sel{border-color:var(--accent);background:var(--accent-soft)}
+.colors{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}
+.col-opt{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all 0.15s}
+.col-opt.sel{transform:scale(1.22);border-color:var(--text)}
+input[type=text],input[type=number]{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;padding:13px 14px;outline:none;box-sizing:border-box;transition:border-color 0.2s}
+input:focus{border-color:var(--accent)}
+.modal-btns{display:flex;gap:8px;margin-top:17px}
+.btn{padding:13px 18px;border-radius:13px;border:none;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:700;transition:all 0.2s}
+.btn-g{background:var(--card2);color:var(--text2);border:1px solid var(--border)}
+.btn-v{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px rgba(124,58,237,0.3)}
+.btn-r{background:rgba(220,38,38,0.08);color:var(--danger);border:1px solid rgba(220,38,38,0.15)}
+.seg{display:flex;gap:5px;margin-bottom:15px}
+.seg-btn{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;transition:all 0.2s}
+.seg-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.hab-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.up-feats{background:var(--accent-soft);border-radius:14px;padding:14px;margin-bottom:17px;border:1px solid var(--border2)}
+.up-feat{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;display:flex;gap:8px}
+select{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;font-weight:600;padding:13px 14px;outline:none;box-sizing:border-box;-webkit-appearance:none;cursor:pointer}
+.sport-nav{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sport-nav::-webkit-scrollbar{display:none}
+.sport-nav-btn{padding:8px 15px;border-radius:11px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all 0.2s;flex-shrink:0}
+.sport-nav-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.sport-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.sport-type-btn{border-radius:16px;padding:15px 11px;border:1.5px solid var(--border);background:var(--card);cursor:pointer;text-align:center;transition:all 0.2s;box-shadow:var(--shadow)}
+.sport-type-btn.sel,.sport-type-btn:active{border-color:var(--accent);background:var(--accent-soft)}
+.sport-type-icon{font-size:28px;margin-bottom:6px}
+.sport-type-name{font-size:12px;font-weight:700;color:var(--text2)}
+.sport-field{margin-bottom:12px}
+.sport-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.int-row{display:flex;gap:6px}
+.int-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2);cursor:pointer;font-size:15px;transition:all 0.2s}
+.int-btn.active{border-color:var(--accent);background:var(--accent-soft)}
+.exo-row{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:12px;padding:10px 13px;margin-bottom:7px;border:1px solid var(--border)}
+.exo-name{flex:1;font-size:13px;font-weight:700;color:var(--text)}
+.exo-sets{font-size:11px;font-weight:600;color:var(--muted)}
+.add-exo-btn{width:100%;padding:11px;border-radius:12px;border:1.5px dashed var(--border2);background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:12px}
+.set-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.set-num{font-size:11px;font-weight:700;color:var(--muted);width:24px;flex-shrink:0}
+.set-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;font-weight:600;padding:9px 10px;outline:none;box-sizing:border-box;text-align:center}
+.set-del{width:28px;height:28px;border-radius:7px;background:rgba(220,38,38,0.08);border:none;color:var(--danger);cursor:pointer;font-size:14px;flex-shrink:0}
+.sport-hist-card{background:var(--card);border-radius:14px;padding:13px;border:1px solid var(--border);margin-bottom:9px;border-left:4px solid;box-shadow:var(--shadow)}
+.sport-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.sport-stat-box{background:var(--card2);border-radius:10px;padding:10px;text-align:center}
+.sport-stat{font-size:18px;font-weight:900;color:var(--text)}
+.sport-stat-lbl{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-top:1px}
+.run-bar-wrap{display:flex;align-items:flex-end;gap:3px;height:60px;margin-bottom:6px}
+.run-bar{flex:1;border-radius:3px 3px 0 0;min-height:3px}
+.notif-banner{background:var(--accent-soft);border:1px solid var(--border2);border-radius:13px;padding:12px 14px;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.notif-btn{background:var(--accent);border:none;color:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.recap-card{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--border);margin-bottom:14px;box-shadow:var(--shadow)}
+.recap-msg{font-size:14px;font-weight:600;color:var(--text2);line-height:1.8;font-style:italic;background:var(--accent-soft);border-radius:14px;padding:16px;border:1px solid var(--border2);margin-top:12px}
+.recap-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.recap-stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center;border:1px solid var(--border)}
+.recap-stat-val{font-size:22px;font-weight:900}
+.recap-stat-lbl{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-top:2px}
+.recap-spinner{width:20px;height:20px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0}
+.recap-loading{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ── CELEBRATION ── */
+#celebOverlay{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);flex-direction:column;max-width:430px;margin:0 auto}
+#celebOverlay.show{display:flex}
+#confettiCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.celeb-content{position:relative;z-index:1;text-align:center;padding:32px 28px;background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(236,72,153,0.15));border-radius:28px;border:1px solid rgba(124,58,237,0.3);max-width:320px;animation:scaleIn 0.5s cubic-bezier(.22,.68,0,1.2)}
+.celeb-icon{font-size:64px;margin-bottom:12px;animation:bounce 0.7s ease infinite alternate}
+.celeb-title{font-size:24px;font-weight:900;margin-bottom:6px;background:linear-gradient(135deg,#a78bfa,#f9a8d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.celeb-sub{font-size:14px;font-weight:600;color:rgba(255,255,255,0.65);margin-bottom:20px;line-height:1.5}
+.celeb-btn{padding:13px 28px;border-radius:14px;border:none;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="celebOverlay">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="celeb-content">
+    <div class="celeb-icon">🏆</div>
+    <div class="celeb-title" id="celebTitle">Journée parfaite !</div>
+    <div class="celeb-sub" id="celebSub"></div>
+    <button class="celeb-btn" onclick="hideCeleb()" id="celebBtn">Continuer →</button>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding">
+  <div class="ob-header" id="obHeader">
+    <div class="ob-back" id="obBack" style="visibility:hidden" onclick="obGoBack()">←</div>
+    <div class="ob-dots" id="obDots"></div>
+    <div class="ob-spacer"></div>
+  </div>
+  <div class="ob-wrap">
+    <div class="ob-screen" id="obScreen"></div>
+    <div id="obBtns"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="app-title">My <span>Discipline</span></div>
+        <div class="header-date" id="hDate"></div>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <div class="pro-tag" id="proTag">PRO</div>
+        <div class="icon-btn" onclick="openSettings()">⚙️</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn active" onclick="gv('today')" id="nb-today"></button>
+    <button class="nav-btn" onclick="gv('month')" id="nb-month"></button>
+    <button class="nav-btn" onclick="gv('stats')" id="nb-stats"></button>
+    <button class="nav-btn" onclick="gv('journal')" id="nb-journal"></button>
+    <button class="nav-btn" onclick="gv('recap')" id="nb-recap" style="display:none"></button>
+  </div>
+
+  <div class="view active content" id="v-today">
+    <div id="notifBanner" style="display:none" class="notif-banner">
+      <div style="font-size:19px;flex-shrink:0">🔔</div>
+      <div style="font-size:12px;font-weight:600;color:var(--text2);flex:1" id="notifText"></div>
+      <button class="notif-btn" onclick="askNotif()" id="notifBtn"></button>
+    </div>
+    <div id="recapBanner" class="recap-banner"></div>
+    <div id="levelRow" class="level-row"></div>
+    <div class="quote-card"><div class="quote-text" id="quoteText"></div><div class="quote-author" id="quoteAuthor"></div></div>
+    <div class="score-wrap">
+      <div class="score-lbl" id="scLbl"></div>
+      <div class="score-row"><div class="score-num" id="scNum">0</div><div class="score-unit">%</div></div>
+      <div class="score-sub" id="scSub"></div>
+      <div class="track"><div class="fill" id="scFill" style="width:0%"></div></div>
+      <div id="streakEl" style="display:none" class="streak-pill"></div>
+      <div class="week-score-row"><div class="week-score-lbl" id="weekLbl"></div><div class="week-score-val" id="weekVal"></div></div>
+    </div>
+    <div class="habits-section" id="habitsList"></div>
+    <div class="sec-title" id="jTitle"></div>
+    <div class="journal-intro" id="jIntro"></div>
+    <div class="journal-wrap">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px" id="moodQ"></div>
+      <div class="mood-row" id="moodRow"></div>
+      <textarea id="noteTA"></textarea>
+      <button class="save-btn" id="saveBtn" onclick="saveNote()"></button>
+    </div>
+  </div>
+
+  <div class="view content" id="v-month">
+    <div class="month-nav">
+      <div class="arr-btn" onclick="cMonth(-1)">‹</div>
+      <div class="month-lbl" id="mTitle"></div>
+      <div class="arr-btn" id="mNext" onclick="cMonth(1)">›</div>
+    </div>
+    <div class="twin-cards">
+      <div class="twin-card"><div class="twin-val" id="mAvg">0%</div><div class="twin-lbl" id="mAvgL"></div></div>
+      <div class="twin-card"><div class="twin-val" id="mMood">—</div><div class="twin-lbl" id="mMoodL"></div></div>
+    </div>
+    <div class="card"><div class="sec-title" id="calT"></div><div class="cal-grid" id="calGrid"></div><div class="legend"><div class="leg-item"><div class="leg-dot" style="background:#059669"></div>85-100%</div><div class="leg-item"><div class="leg-dot" style="background:#d97706"></div>50-84%</div><div class="leg-item"><div class="leg-dot" style="background:#dc2626"></div>0-49%</div></div></div>
+    <div class="detail-wrap" id="detailWrap"></div>
+    <div class="card"><div class="sec-title" id="byHT"></div><div id="mBreak"></div></div>
+  </div>
+
+  <div class="view content" id="v-stats">
+    <div class="card"><div class="sec-title" id="gViewT"></div><div class="stats-grid" id="gStats"></div></div>
+    <div class="card"><div class="sec-title" id="h30T"></div><div class="chart" id="hChart"></div><div class="chart-labels"><span>J-30</span><span>J-15</span><span id="todayLbl"></span></div></div>
+    <div class="card"><div class="sec-title" id="m30T"></div><div class="chart" id="mChart" style="height:60px"></div></div>
+    <div class="card"><div class="sec-title" id="progT"></div><div id="allH"></div></div>
+  </div>
+
+  <div class="view content" id="v-journal"><div id="jList"></div></div>
+
+  <!-- BILAN IA -->
+  <div class="view content" id="v-recap">
+    <div id="recapContent"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="overlay" id="mo-add" onclick="if(event.target===this)cm('add')">
+  <div class="modal">
+    <div class="modal-title" id="addT"></div>
+    <div class="modal-lbl">Emoji</div><div class="emoji-grid" id="eGrid"></div>
+    <div class="modal-lbl">Couleur</div><div class="colors" id="cGrid"></div>
+    <div class="modal-lbl" id="nLbl"></div>
+    <input type="text" id="nInput" style="margin-bottom:13px" onkeydown="if(event.key==='Enter')doAdd()">
+    <div class="modal-lbl" id="freqLbl"></div>
+    <div class="ob-freq-row" id="addFreqRow" style="margin-bottom:0;gap:5px"></div>
+    <div class="modal-btns">
+      <button class="btn btn-g" style="flex:1" onclick="cm('add')" id="addCancel"></button>
+      <button class="btn btn-v" style="flex:2" onclick="doAdd()" id="addSave"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="mo-up" onclick="if(event.target===this)cm('up')">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:42px;margin-bottom:10px">✨</div>
+    <div style="font-size:20px;font-weight:900;margin-bottom:6px;color:var(--text)" id="upT"></div>
+    <div style="font-size:13px;font-weight:500;color:var(--muted);line-height:1.6;margin-bottom:16px" id="upS"></div>
+    <div class="up-feats" id="upF"></div>
+    <button class="save-btn" id="upBtn" onclick="goPrem()" style="margin-top:0"></button>
+    <button class="btn btn-g" style="width:100%;margin-top:9px" onclick="cm('up')" id="upNo"></button>
+  </div>
+</div>
+
+<div class="overlay" id="mo-set" onclick="if(event.target===this)cm('set')">
+  <div class="modal">
+    <div class="modal-title" id="setT"></div>
+    <div class="modal-lbl" id="setLL"></div><div class="seg" id="langSeg"></div>
+    <div class="modal-lbl" id="setTL">THÈME</div><div class="seg" id="themeSeg"></div>
+    <div class="modal-lbl" id="setHL"></div><div id="habList"></div>
+    <div id="premSec" style="margin-top:13px"></div>
+  </div>
+</div>
+
+<div class="overlay" id="mo-sport" onclick="if(event.target===this)cm('sport')">
+  <div class="modal">
+    <div class="modal-title" id="sportT"></div>
+    <div id="sportStep1"></div>
+    <div id="sportStep2" style="display:none"></div>
+  </div>
+</div>
+
+<div class="overlay" id="mo-exo" onclick="if(event.target===this)cm('exo')">
+  <div class="modal">
+    <div class="modal-title">Ajouter un exercice</div>
+    <div class="modal-lbl">Exercice</div>
+    <input type="text" id="exoName" placeholder="ex: Développé couché" style="margin-bottom:12px">
+    <div class="modal-lbl">Séries</div>
+    <div id="setsList"></div>
+    <button class="add-exo-btn" onclick="addSet()">+ Ajouter une série</button>
+    <div class="modal-btns">
+      <button class="btn btn-g" style="flex:1" onclick="cm('exo')">Annuler</button>
+      <button class="btn btn-v" style="flex:2" onclick="saveExo()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MOODS=["😩","😔","😐","🙂","😊","😄","🤩"];
+const EMOJIS=["💪","🧘","📚","🥗","💧","🎯","🚀","🏃","🎸","✍️","🧠","💼","🌅","🇬🇧","😴","🚴","🎨","🧹","💰","🔥"];
+const COLORS=["#7c3aed","#ec4899","#2563eb","#059669","#d97706","#dc2626","#0891b2","#ea580c","#65a30d","#9333ea"];
+const JCOLORS=["#7c3aed","#ec4899","#2563eb","#059669","#d97706","#dc2626"];
+
+const QUOTES_FR=[
+  {q:"Dans 6 mois, tu te remercieras d'avoir commencé aujourd'hui.",a:""},
+  {q:"Ton corps peut tout faire. C'est ton esprit qu'il faut convaincre.",a:""},
+  {q:"La discipline, c'est choisir entre ce que tu veux maintenant et ce que tu veux vraiment.",a:""},
+  {q:"Celui qui veut déplacer une montagne commence par déplacer de petites pierres.",a:"Confucius"},
+  {q:"Ne compte pas les jours. Fais que les jours comptent.",a:"Muhammad Ali"},
+  {q:"Chaque champion était autrefois un débutant qui a refusé d'abandonner.",a:""},
+  {q:"Le succès n'est pas final, l'échec n'est pas fatal. C'est le courage de continuer qui compte.",a:"Winston Churchill"},
+  {q:"Prends soin de ton corps. C'est le seul endroit où tu dois vivre.",a:"Jim Rohn"},
+  {q:"La douleur d'aujourd'hui est la fierté de demain.",a:""},
+  {q:"Si tu ne construis pas ton rêve, quelqu'un te recrutera pour construire le sien.",a:"Tony Gaskins"},
+  {q:"Les gens qui réussissent ont l'habitude de faire ce que les gens qui échouent n'aiment pas faire.",a:""},
+  {q:"Travaille en silence. Laisse ton succès faire le bruit.",a:""},
+  {q:"La régularité bat le talent quand le talent manque de régularité.",a:""},
+  {q:"Ce que tu fais chaque jour compte plus que ce que tu fais de temps en temps.",a:""},
+  {q:"Un an de maintenant, tu seras content d'avoir commencé aujourd'hui.",a:""},
+];
+const QUOTES_EN=[
+  {q:"In 6 months, you'll thank yourself for starting today.",a:""},
+  {q:"Your body can do it. It's your mind you have to convince.",a:""},
+  {q:"Discipline is choosing between what you want now and what you want most.",a:""},
+  {q:"The man who moves a mountain begins by carrying away small stones.",a:"Confucius"},
+  {q:"Don't count the days. Make the days count.",a:"Muhammad Ali"},
+  {q:"Every champion was once a contender who refused to give up.",a:""},
+  {q:"Success is not final, failure is not fatal. It's the courage to continue that counts.",a:"Winston Churchill"},
+  {q:"Take care of your body. It's the only place you have to live.",a:"Jim Rohn"},
+  {q:"Today's pain is tomorrow's pride.",a:""},
+  {q:"If you don't build your dream, someone will hire you to build theirs.",a:"Tony Gaskins"},
+  {q:"Successful people have the habit of doing what failures don't like to do.",a:""},
+  {q:"Work in silence. Let your success make the noise.",a:""},
+  {q:"Consistency beats talent when talent lacks consistency.",a:""},
+  {q:"What you do every day matters more than what you do once in a while.",a:""},
+  {q:"A year from now you'll wish you had started today.",a:""},
+];
+
+const GOALS_FR=[
+  {id:"fit",icon:"💪",name:"Me remettre en forme",sub:"Sport, nutrition, corps sain",habits:[{name:"Sport",emoji:"💪",color:"#7c3aed",freq:4,isSport:true},{name:"Nutrition",emoji:"🥗",color:"#059669",freq:7},{name:"Hydratation",emoji:"💧",color:"#2563eb",freq:7}]},
+  {id:"mental",icon:"🧠",name:"Améliorer mon mental",sub:"Méditation, journaling, lecture",habits:[{name:"Méditation",emoji:"🧘",color:"#9333ea",freq:7},{name:"Journal",emoji:"✍️",color:"#ec4899",freq:7},{name:"Lecture",emoji:"📚",color:"#d97706",freq:5}]},
+  {id:"learn",icon:"📚",name:"Apprendre et évoluer",sub:"Lecture, langues, compétences",habits:[{name:"Lecture",emoji:"📚",color:"#d97706",freq:5},{name:"Anglais",emoji:"🇬🇧",color:"#2563eb",freq:5},{name:"Développement perso",emoji:"🧠",color:"#7c3aed",freq:7}]},
+  {id:"balance",icon:"⚖️",name:"Équilibrer ma vie",sub:"Corps, esprit, sérénité",habits:[{name:"Sport",emoji:"💪",color:"#7c3aed",freq:3,isSport:true},{name:"Méditation",emoji:"🧘",color:"#9333ea",freq:5},{name:"Nutrition",emoji:"🥗",color:"#059669",freq:7}]},
+  {id:"project",icon:"🚀",name:"Construire mon projet",sub:"Focus, productivité, ambition",habits:[{name:"Business",emoji:"🚀",color:"#ea580c",freq:7},{name:"Lecture",emoji:"📚",color:"#d97706",freq:5},{name:"Sport",emoji:"💪",color:"#7c3aed",freq:3,isSport:true}]},
+];
+const GOALS_EN=[
+  {id:"fit",icon:"💪",name:"Get in shape",sub:"Sport, nutrition, healthy body",habits:[{name:"Sport",emoji:"💪",color:"#7c3aed",freq:4,isSport:true},{name:"Nutrition",emoji:"🥗",color:"#059669",freq:7},{name:"Hydration",emoji:"💧",color:"#2563eb",freq:7}]},
+  {id:"mental",icon:"🧠",name:"Improve my mindset",sub:"Meditation, journaling, reading",habits:[{name:"Meditation",emoji:"🧘",color:"#9333ea",freq:7},{name:"Journal",emoji:"✍️",color:"#ec4899",freq:7},{name:"Reading",emoji:"📚",color:"#d97706",freq:5}]},
+  {id:"learn",icon:"📚",name:"Learn and grow",sub:"Reading, languages, skills",habits:[{name:"Reading",emoji:"📚",color:"#d97706",freq:5},{name:"English",emoji:"🇬🇧",color:"#2563eb",freq:5},{name:"Self-dev",emoji:"🧠",color:"#7c3aed",freq:7}]},
+  {id:"balance",icon:"⚖️",name:"Balance my life",sub:"Body, mind, serenity",habits:[{name:"Sport",emoji:"💪",color:"#7c3aed",freq:3,isSport:true},{name:"Meditation",emoji:"🧘",color:"#9333ea",freq:5},{name:"Nutrition",emoji:"🥗",color:"#059669",freq:7}]},
+  {id:"project",icon:"🚀",name:"Build my project",sub:"Focus, productivity, ambition",habits:[{name:"Business",emoji:"🚀",color:"#ea580c",freq:7},{name:"Reading",emoji:"📚",color:"#d97706",freq:5},{name:"Sport",emoji:"💪",color:"#7c3aed",freq:3,isSport:true}]},
+];
+
+const LEVELS_FR=[{min:0,icon:"🌱",name:"Débutant",col:"#9ca3af"},{min:1,icon:"🔥",name:"En route",col:"#ea580c"},{min:4,icon:"⚡",name:"Discipliné",col:"#d97706"},{min:12,icon:"👑",name:"Élite",col:"#7c3aed"}];
+const LEVELS_EN=[{min:0,icon:"🌱",name:"Beginner",col:"#9ca3af"},{min:1,icon:"🔥",name:"On track",col:"#ea580c"},{min:4,icon:"⚡",name:"Disciplined",col:"#d97706"},{min:12,icon:"👑",name:"Elite",col:"#7c3aed"}];
+
+const TX={
+  fr:{today:"Aujourd'hui",month:"Ce mois",stats:"Stats",journal:"Journal",sport:"Sport",
+    done:"habitudes aujourd'hui",pDay:"Journée parfaite !",
+    avg:"MOYENNE",mAvg:"HUMEUR MOY.",gView:"VUE GLOBALE",tDays:"Jours enregistrés",pDays:"Jours parfaits",
+    bStreak:"Meilleur streak",gMood:"Humeur globale",hCount:"Habitudes",l30:"30 JOURS",
+    byH:"PAR HABITUDE",noN:"Aucune entrée pour l'instant.",startW:"Commence à écrire aujourd'hui.",
+    upT:"Passe à Premium",upS:"Bilan IA hebdo, habitudes illimitées, insights personnalisés et bien plus.",
+    upBtn:"Essayer Premium — 7,99€/mois",upNo:"Pas maintenant",
+    settings:"Paramètres",lang:"LANGUE",myH:"MES HABITUDES",tShort:"Auj.",
+    feats:["✦ Bilan hebdomadaire personnalisé par IA","✦ Habitudes illimitées","✦ Insights personnalisés sur ton humeur","✦ Objectifs 30/60/90 jours","✦ Rapport mensuel IA","✦ Journal illimité"],
+    recap:"Bilan ✨",recapEmpty:"Aucun bilan pour l'instant.",recapEmptySub:"Termine ta première semaine pour recevoir ton bilan.",recapGenerate:"Générer mon bilan IA",recapLoading:"L'IA analyse ta semaine...",recapWeek:"Cette semaine",recapPast:"Bilans précédents",upS2:"Chaque semaine, un message personnalisé généré par IA qui analyse tes habitudes ET ton humeur.",
+    addH:"Ajouter une habitude",celebBtn:"Continuer →",
+    notifT:"Active les notifications pour tes rappels quotidiens.",notifBtn:"Activer",
+    newH:"Nouvelle habitude",hName:"Nom",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",
+    howF:"Comment tu te sens ?",notePH:"Écris librement... Qu'est-ce qui s'est passé aujourd'hui ?",
+    saveN:"Enregistrer",saved:"✓ Enregistré !",freqLbl:"FRÉQUENCE PAR SEMAINE",
+    weekScore:"Semaine",prog:"PROGRESSION DU JOUR",cal:"CALENDRIER",prog2:"PROGRESSION GLOBALE",
+    dark:"Sombre",light:"Clair",theme:"THÈME",
+    jIntroTitle:"📔 Ton journal personnel",
+    jIntroText:"C'est ton espace intime. Dans 1 mois, dans 1 an, tu pourras relire ce que tu ressentais aujourd'hui. Ta douleur d'aujourd'hui sera ta force de demain.",
+    weekStreakLabel:"semaines parfaites",
+  },
+  en:{today:"Today",month:"This month",stats:"Stats",journal:"Journal",sport:"Sport",
+    done:"habits today",pDay:"Perfect day!",
+    avg:"AVERAGE",mAvg:"AVG MOOD",gView:"OVERVIEW",tDays:"Days tracked",pDays:"Perfect days",
+    bStreak:"Best streak",gMood:"Avg mood",hCount:"Habits",l30:"30 DAYS",
+    byH:"BY HABIT",noN:"No entries yet.",startW:"Start writing today.",
+    upT:"Go Premium",upS:"Unlimited habits, full sport module and more.",
+    upBtn:"Try Premium — €7.99/month",upNo:"Not now",
+    settings:"Settings",lang:"LANGUAGE",myH:"MY HABITS",tShort:"Today",
+    feats:["✦ Unlimited habits","✦ Full sport module","✦ Complete stats history","✦ 30/60/90 day goals","✦ Unlimited journal"],
+    addH:"Add a habit",celebBtn:"Continue →",
+    notifT:"Enable notifications for your daily reminders.",notifBtn:"Enable",
+    newH:"New habit",hName:"Name",save:"Save",cancel:"Cancel",del:"Delete",
+    howF:"How are you feeling?",notePH:"Write freely... What happened today?",
+    saveN:"Save",saved:"✓ Saved!",freqLbl:"WEEKLY FREQUENCY",
+    weekScore:"Week",prog:"TODAY'S PROGRESS",cal:"CALENDAR",prog2:"ALL-TIME PROGRESSION",
+    dark:"Dark",light:"Light",theme:"THEME",
+    jIntroTitle:"📔 Your personal journal",
+    jIntroText:"This is your intimate space. In 1 month, in 1 year, you'll reread what you felt today. Your pain today will be your strength tomorrow.",
+    weekStreakLabel:"perfect weeks",
+  },
+};
+
+let D={},habits=[],isPrem=false,lang="fr",thm="light",userProfile={name:"",age:"",goal:""};let recaps={};
+let mood=null,mOff=0,selDay=null,nEmoji="🔥",nColor=COLORS[0],newFreq=7;
+let prevPct=0,obStep=0,obGoal=null,obHabits=[],onboardingDone=false;
+
+const t=k=>TX[lang][k]||k;
+const tdK=()=>new Date().toISOString().split("T")[0];
+const mkK=(off=0)=>{const d=new Date();d.setMonth(d.getMonth()+off);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;};
+const mkL=mk=>{const[y,m]=mk.split("-");const s=new Date(y,m-1,1).toLocaleDateString(lang==="fr"?"fr-FR":"en-US",{month:"long",year:"numeric"});return s[0].toUpperCase()+s.slice(1);};
+const fmtD=s=>{const[y,m,d]=s.split("-");const r=new Date(y,m-1,d).toLocaleDateString(lang==="fr"?"fr-FR":"en-US",{weekday:"long",day:"numeric",month:"long"});return r[0].toUpperCase()+r.slice(1);};
+const fmtDs=s=>{const[y,m,d]=s.split("-");const r=new Date(y,m-1,d).toLocaleDateString(lang==="fr"?"fr-FR":"en-US",{day:"numeric",month:"short"});return r[0].toUpperCase()+r.slice(1);};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const pc=p=>p>=85?"var(--success)":p>=50?"var(--warning)":"var(--danger)";
+const pcHex=p=>p>=85?"#059669":p>=50?"#d97706":"#dc2626";
+const dPct=d=>{if(!d||!habits.length)return 0;return Math.round(habits.filter(h=>d[h.id]).length/habits.length*100);};
+
+function getWeekStart(date){const d=new Date(date);const day=d.getDay();const diff=d.getDate()-day+(day===0?-6:1);d.setDate(diff);return d.toISOString().split("T")[0];}
+function getWeekDays(ws){const days=[];for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(d.getDate()+i);days.push(d.toISOString().split("T")[0]);}return days;}
+function getHabWeekCount(hid,ws){return getWeekDays(ws).filter(k=>D[k]&&D[k][hid]).length;}
+function getWeekScore(ws){if(!habits.length)return 0;const met=habits.filter(h=>getHabWeekCount(h.id,ws)>=(h.weeklyTarget||7)).length;return Math.round(met/habits.length*100);}
+
+function ld(){
+  try{
+    const s=JSON.parse(localStorage.getItem("myd6")||"{}");
+    if(s.D)D=s.D;if(s.habits&&s.habits.length)habits=s.habits;
+    if(s.isPrem)isPrem=s.isPrem;if(s.lang)lang=s.lang;if(s.thm)thm=s.thm;
+    if(s.userProfile)userProfile=s.userProfile;
+    if(s.onboardingDone)onboardingDone=s.onboardingDone;if(s.recaps)recaps=s.recaps;
+    const td=D[tdK()];if(td){document.getElementById("noteTA").value=td.note||"";mood=td.mood??null;}
+  }catch(e){}
+}
+function sv(){localStorage.setItem("myd6",JSON.stringify({D,habits,isPrem,lang,thm,userProfile,onboardingDone,recaps}));}
+function applyTheme(){document.body.classList.toggle("dark",thm==="dark");document.querySelector('meta[name="theme-color"]').content=thm==="dark"?"#0a0a0f":"#f5f3ff";}
+
+/* ── ONBOARDING ── */
+const OB_STEPS=5;
+function initOb(){
+  const dots=document.getElementById("obDots");dots.innerHTML="";
+  for(let i=0;i<OB_STEPS;i++){const d=document.createElement("div");d.className="ob-dot"+(i===0?" active":"");dots.appendChild(d);}
+  showObStep(0);
+}
+function showObStep(step){
+  obStep=step;
+  document.querySelectorAll(".ob-dot").forEach((d,i)=>d.classList.toggle("active",i===step));
+  document.getElementById("obBack").style.visibility=step>0?"visible":"hidden";
+  const screen=document.getElementById("obScreen");
+  screen.style.animation="none";
+  requestAnimationFrame(()=>{screen.style.animation="slideLeft 0.3s cubic-bezier(.22,.68,0,1.2) forwards";});
+  const btns=document.getElementById("obBtns");
+
+  if(step===0){
+    screen.innerHTML=`<div style="text-align:center;padding-top:10px">
+      <div style="font-size:72px;margin-bottom:18px;animation:bounce 0.9s ease infinite alternate">🏆</div>
+      <div class="ob-logo-title">My <span>Discipline</span></div>
+      <div style="font-size:14px;font-weight:500;color:var(--muted);margin-top:5px;margin-bottom:28px">${lang==="fr"?"Ta meilleure version, chaque jour.":"Your best self, every day."}</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text2);line-height:1.8;background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--border)">
+        ${lang==="fr"?"✅ Suis tes habitudes quotidiennes<br>📊 Mesure ton évolution mentale<br>💪 Deviens la meilleure version de toi":"✅ Track your daily habits<br>📊 Measure your mental growth<br>💪 Become the best version of you"}
+      </div>
+    </div>`;
+    btns.innerHTML=`<button class="ob-btn" onclick="showObStep(1)">${lang==="fr"?"Commencer":"Get started"} →</button>`;
+  }
+  else if(step===1){
+    screen.innerHTML=`<span class="ob-icon">👋</span>
+      <div class="ob-title">${lang==="fr"?"Comment tu t'appelles ?":"What's your name?"}</div>
+      <div class="ob-sub">${lang==="fr"?"Quelques infos pour personnaliser ton expérience.":"A few details to personalize your experience."}</div>
+      <input class="ob-input" id="obName" type="text" placeholder="${lang==="fr"?"Ton prénom":"Your first name"}" value="${userProfile.name||""}" maxlength="30" autocomplete="given-name">
+      <input class="ob-input" id="obAge" type="number" placeholder="${lang==="fr"?"Ton âge":"Your age"}" value="${userProfile.age||""}" min="10" max="99">`;
+    btns.innerHTML=`<button class="ob-btn" onclick="obNext1()">${lang==="fr"?"Continuer":"Continue"} →</button>`;
+    setTimeout(()=>document.getElementById("obName").focus(),300);
+  }
+  else if(step===2){
+    const goals=lang==="fr"?GOALS_FR:GOALS_EN;
+    screen.innerHTML=`<span class="ob-icon">🎯</span>
+      <div class="ob-title">${lang==="fr"?"Quel est ton objectif ?":"What's your goal?"}</div>
+      <div class="ob-sub">${lang==="fr"?"Choisis celui qui te ressemble le plus. Tu pourras le modifier.":"Choose the one that fits you best. You can change it later."}</div>
+      <div class="ob-goals" id="goalsList">
+        ${goals.map(g=>`<div class="ob-goal${obGoal===g.id?" sel":""}" onclick="selGoal('${g.id}')">
+          <div class="ob-goal-icon">${g.icon}</div>
+          <div><div class="ob-goal-name">${g.name}</div><div class="ob-goal-sub">${g.sub}</div></div>
+          <div style="margin-left:auto;font-size:20px;opacity:${obGoal===g.id?1:0};transition:opacity 0.2s">✓</div>
+        </div>`).join("")}
+      </div>`;
+    btns.innerHTML=`<button class="ob-btn" onclick="obNext2()" id="goalContinueBtn">${lang==="fr"?"Continuer":"Continue"} →</button>`;
+  }
+  else if(step===3){
+    const goals=lang==="fr"?GOALS_FR:GOALS_EN;
+    const goal=goals.find(g=>g.id===obGoal)||goals[0];
+    if(!obHabits.length)obHabits=goal.habits.map((h,i)=>({...h,id:"ob"+i}));
+    screen.innerHTML=`<span class="ob-icon">✅</span>
+      <div class="ob-title">${lang==="fr"?"Tes habitudes de départ":"Your starting habits"}</div>
+      <div class="ob-sub">${lang==="fr"?"Ajuste la fréquence selon ton rythme de vie.":"Adjust the frequency to your lifestyle."}</div>
+      <div class="ob-hab-cards">
+        ${obHabits.map((h,i)=>`<div class="ob-hab-card">
+          <div class="ob-hab-top">
+            <div class="ob-hab-emoji" style="background:${h.color}18">${h.emoji}</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:800;color:var(--text)">${h.name}</div></div>
+          </div>
+          <div class="ob-freq-label">${lang==="fr"?"Fois par semaine":"Times per week"}</div>
+          <div class="ob-freq-row" id="freq-${i}">
+            ${[1,2,3,4,5,6,7].map(n=>`<button class="ob-freq-btn${h.freq===n?" sel":""}" onclick="setObFreq(${i},${n})">${n}</button>`).join("")}
+          </div>
+        </div>`).join("")}
+      </div>`;
+    btns.innerHTML=`<button class="ob-btn" onclick="showObStep(4)">${lang==="fr"?"Continuer":"Continue"} →</button>`;
+  }
+  else if(step===4){
+    screen.innerHTML=`<div style="text-align:center;padding-top:8px">
+      <div style="font-size:52px;margin-bottom:12px">🎉</div>
+      <div class="ob-welcome-name">${lang==="fr"?"Bienvenue,":"Welcome,"} ${userProfile.name||""} !</div>
+      <div style="font-size:15px;font-weight:600;color:var(--text2);line-height:1.6;margin:10px 0 22px">
+        ${lang==="fr"?"À partir d'aujourd'hui,<br>la discipline fait partie de ta vie.":"From today,<br>discipline is part of your life."}
+      </div>
+      <div class="ob-hab-preview">
+        ${obHabits.map(h=>`<div class="ob-hab-chip" style="background:${h.color}15;color:${h.color}">${h.emoji} ${h.name} · ${h.freq}×/sem</div>`).join("")}
+      </div>
+      <div style="background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--border);text-align:left">
+        <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:5px">📔 ${lang==="fr"?"Conseil":"Tip"}</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text2);line-height:1.6">
+          ${lang==="fr"?"Utilise le journal quotidien pour noter tes pensées. Dans quelques mois, tu verras ton évolution mentale et tu seras fier de toi.":"Use the daily journal to write your thoughts. In a few months, you'll see your mental growth and be proud of yourself."}
+        </div>
+      </div>
+    </div>`;
+    btns.innerHTML=`<button class="ob-btn" onclick="finishOb()">${lang==="fr"?"C'est parti ! 🚀":"Let's go! 🚀"}</button>`;
+  }
+}
+
+function obGoBack(){if(obStep>0)showObStep(obStep-1);}
+function obNext1(){
+  const name=(document.getElementById("obName")?.value||"").trim();
+  const inp=document.getElementById("obName");
+  if(!name){inp.style.borderColor="var(--danger)";inp.focus();setTimeout(()=>inp.style.borderColor="",2000);return;}
+  userProfile.name=name;userProfile.age=document.getElementById("obAge")?.value||"";sv();showObStep(2);
+}
+function obNext2(){if(!obGoal){document.getElementById("goalsList").style.animation="none";requestAnimationFrame(()=>document.getElementById("goalsList").style.animation="fadeIn 0.3s ease");return;}showObStep(3);}
+function selGoal(id){
+  obGoal=id;userProfile.goal=id;
+  const goals=lang==="fr"?GOALS_FR:GOALS_EN;
+  const goal=goals.find(g=>g.id===id);
+  obHabits=goal.habits.map((h,i)=>({...h,id:"ob"+i}));
+  document.querySelectorAll(".ob-goal").forEach(el=>{
+    const gId=el.getAttribute("onclick").replace(/[^']*'([^']+)'.*/,"$1");
+    el.classList.toggle("sel",gId===id);
+    const chk=el.querySelector("div:last-child");
+    if(chk)chk.style.opacity=gId===id?"1":"0";
+  });
+}
+function setObFreq(i,n){
+  obHabits[i].freq=n;
+  const row=document.getElementById("freq-"+i);
+  if(row)row.querySelectorAll(".ob-freq-btn").forEach((b,j)=>b.classList.toggle("sel",j+1===n));
+}
+function finishOb(){
+  habits=obHabits.map(h=>({id:uid(),name:h.name,emoji:h.emoji,color:h.color,weeklyTarget:h.freq||7,isSport:!!h.isSport}));
+  onboardingDone=true;sv();launchApp();
+}
+function launchApp(){
+  document.getElementById("onboarding").style.display="none";
+  document.getElementById("app").style.display="block";
+  applyTheme();
+  document.getElementById("hDate").textContent=fmtD(tdK());
+  document.getElementById("proTag").style.display=isPrem?"flex":"none";
+  document.getElementById("nb-recap").style.display=isPrem?"block":"none";
+  updateNav();rToday();rMonth();rStats();rJournal();
+  if(isPrem)rRecap();if(isPrem)checkSundayRecap();
+  if("Notification"in window&&Notification.permission==="granted")scheduleNotif();
+  setTimeout(()=>{if("Notification"in window&&Notification.permission==="default")document.getElementById("notifBanner").style.display="flex";},2000);
+}
+
+/* ── QUOTES ── */
+function getDailyQuote(){
+  const q=lang==="fr"?QUOTES_FR:QUOTES_EN;
+  const idx=Math.floor(Date.now()/(1000*60*60*24))%q.length;
+  return q[idx]||q[0];
+}
+
+/* ── LEVELS ── */
+function getWeekStreak(){let c=0;const now=new Date();for(let w=0;w<52;w++){const d=new Date(now);d.setDate(now.getDate()-w*7);const ws=getWeekStart(d.toISOString().split("T")[0]);if(getWeekScore(ws)===100)c++;else if(w>0)break;}return c;}
+function getBestStreak(){const keys=Object.keys(D).sort();let best=0,cur=0,prev=null;keys.forEach(k=>{if(dPct(D[k])===100){if(prev){const df=(new Date(k)-new Date(prev))/86400000;cur=df===1?cur+1:1;}else cur=1;if(cur>best)best=cur;}else cur=0;prev=k;});return best;}
+function getLevel(ws){const levels=lang==="fr"?LEVELS_FR:LEVELS_EN;let lvl=levels[0];levels.forEach(l=>{if(ws>=l.min)lvl=l;});return lvl;}
+
+/* ── CONFETTI ── */
+function launchConfetti(){
+  const canvas=document.getElementById("confettiCanvas");canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const ctx=canvas.getContext("2d");
+  const cols=["#7c3aed","#ec4899","#d97706","#059669","#2563eb","#ea580c","#fff"];
+  const pieces=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:Math.random()*-canvas.height*0.5,w:Math.random()*11+4,h:Math.random()*6+3,color:cols[Math.floor(Math.random()*cols.length)],rot:Math.random()*360,speed:Math.random()*4+2,rotS:(Math.random()-0.5)*6,vx:(Math.random()-0.5)*2}));
+  let start=Date.now();
+  function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);pieces.forEach(p=>{ctx.save();ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,1-(Date.now()-start)/4000);ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.y+=p.speed;p.rot+=p.rotS;p.x+=p.vx;});
+    if(Date.now()-start<4000)requestAnimationFrame(anim);else ctx.clearRect(0,0,canvas.width,canvas.height);}
+  anim();
+}
+function showCeleb(){
+  const name=userProfile.name?" "+userProfile.name:"";
+  document.getElementById("celebTitle").textContent=t("pDay");
+  document.getElementById("celebSub").innerHTML=lang==="fr"?`Félicitations${name} !<br>Toutes tes habitudes du jour sont complétées.<br>Tu es ta meilleure version aujourd'hui.`:`Congratulations${name}!<br>All today's habits are done.<br>You are your best self today.`;
+  document.getElementById("celebBtn").textContent=t("celebBtn");
+  document.getElementById("celebOverlay").classList.add("show");
+  launchConfetti();setTimeout(()=>hideCeleb(),5000);
+}
+function hideCeleb(){document.getElementById("celebOverlay").classList.remove("show");}
+
+/* ── NOTIFICATIONS ── */
+function askNotif(){
+  if(!("Notification"in window))return;
+  Notification.requestPermission().then(p=>{
+    if(p==="granted"){scheduleNotif();document.getElementById("notifBanner").style.display="none";sv();}
+  });
+}
+function scheduleNotif(){
+  if(!("Notification"in window)||Notification.permission!=="granted")return;
+  const now=new Date(),target=new Date();target.setHours(20,0,0,0);
+  if(target<=now)target.setDate(target.getDate()+1);
+  setTimeout(()=>{
+    const td=D[tdK()]||{};const done=habits.filter(h=>td[h.id]).length;
+    if(done<habits.length){
+      const name=userProfile.name?userProfile.name+", ":"";
+      try{new Notification("My Discipline 💪",{body:lang==="fr"?`${name}${done}/${habits.length} habitudes complétées. Continue !`:`${name}${done}/${habits.length} habits done. Keep going!`,icon:""});}catch(e){}
+    }
+    scheduleNotif();
+  },target-now);
+}
+
+/* ── MOODS ── */
+function rMoods(){const r=document.getElementById("moodRow");r.innerHTML="";MOODS.forEach((e,i)=>{const b=document.createElement("button");b.className="mood-btn"+(mood===i?" active":"");b.textContent=e;b.onclick=()=>{mood=i;rMoods();};r.appendChild(b);});}
+
+/* ── TODAY ── */
+function rToday(){
+  const today=tdK(),td=D[today]||{};
+  const done=habits.filter(h=>td[h.id]).length;
+  const pct=habits.length?Math.round(done/habits.length*100):0;
+  document.getElementById("scNum").textContent=pct;
+  document.getElementById("scSub").textContent=done+" / "+habits.length+" "+t("done");
+  document.getElementById("scLbl").textContent=t("prog");
+  document.getElementById("scFill").style.width=pct+"%";
+
+  const ws=getWeekStart(today);const wScore=getWeekScore(ws);
+  document.getElementById("weekLbl").textContent=t("weekScore")+" :";
+  document.getElementById("weekVal").textContent=wScore+"%";
+
+  const q=getDailyQuote();
+  document.getElementById("quoteText").textContent='"'+q.q+'"';
+  document.getElementById("quoteAuthor").textContent=q.a?"— "+q.a:"";
+
+  const wStreak=getWeekStreak();const lvl=getLevel(wStreak);
+  const levels=lang==="fr"?LEVELS_FR:LEVELS_EN;const nextLvl=levels.find(l=>l.min>wStreak);
+  document.getElementById("levelRow").innerHTML=`<div class="level-icon">${lvl.icon}</div><div class="level-info"><div class="level-name" style="color:${lvl.col}">${lvl.name}${userProfile.name?" · "+userProfile.name:""}</div><div class="level-sub">${wStreak} ${t("weekStreakLabel")}</div></div>${nextLvl?`<div class="level-next">${nextLvl.min-wStreak} sem →</div>`:""}`;
+
+  const ds=getBestStreak();const se=document.getElementById("streakEl");
+  if(ds>0){se.style.display="inline-flex";se.textContent="🔥 "+ds+" jours parfaits d'affilée";}else se.style.display="none";
+
+  const dayOfWeek=new Date().getDay();
+  const lastWs=getWeekStart(new Date(Date.now()-7*86400000).toISOString().split("T")[0]);
+  const recapBanner=document.getElementById("recapBanner");
+  if(dayOfWeek===1&&Object.keys(D).some(k=>k.startsWith(lastWs))){
+    recapBanner.style.display="block";
+    const ls=getWeekScore(lastWs);
+    recapBanner.innerHTML=`<div class="recap-title">${lang==="fr"?"📊 Bilan de la semaine passée":"📊 Last week's recap"}</div><div class="recap-sub">${lang==="fr"?`Tu as atteint ${ls}% de tes objectifs. ${ls>=80?"Excellent travail !":ls>=50?"Continue comme ça !":"On peut faire mieux la semaine prochaine."}`:`You reached ${ls}% of your goals. ${ls>=80?"Excellent work!":ls>=50?"Keep it up!":"We can do better next week."}`}</div>`;
+  }else recapBanner.style.display="none";
+
+  if(pct===100&&prevPct<100)setTimeout(showCeleb,600);
+  prevPct=pct;
+
+  document.getElementById("moodQ").textContent=t("howF");
+  document.getElementById("noteTA").placeholder=t("notePH");
+  document.getElementById("saveBtn").textContent=t("saveN");
+  document.getElementById("jTitle").textContent=lang==="fr"?"JOURNAL DU JOUR":"TODAY'S JOURNAL";
+
+  const ji=document.getElementById("jIntro");
+  ji.innerHTML=`<div class="journal-intro-title">${t("jIntroTitle")}</div><div class="journal-intro-text">${t("jIntroText")}</div>`;
+
+  rMoods();
+
+  const list=document.getElementById("habitsList");list.innerHTML="";
+  habits.forEach(h=>{
+    const isDone=!!td[h.id];const wCount=getHabWeekCount(h.id,ws);const wTarget=h.weeklyTarget||7;
+    const btn=document.createElement("button");btn.className="habit-row"+(isDone?" done":"");
+    if(isDone){btn.style.borderColor=h.color+"50";btn.style.boxShadow=`0 4px 20px ${h.color}20`;}
+    btn.innerHTML=`<div class="habit-icon" style="${isDone?"background:"+h.color+"20":""}">${h.emoji}</div>
+      <div class="habit-info">
+        <div class="habit-name" style="${isDone?"color:"+h.color:""}">${h.name}</div>
+        <div class="habit-week-track"><div class="habit-week-fill" style="width:${Math.min(wCount/wTarget*100,100)}%;background:${h.color}"></div></div>
+        <div class="habit-week-lbl">${wCount}/${wTarget} ${lang==="fr"?"cette semaine":"this week"}</div>
+      </div>
+      <div class="habit-check" id="hc-${h.id}" style="${isDone?"background:"+h.color+";border:none":""}"> ${isDone?"✓":""}</div>`;
+    btn.onclick=()=>{
+      if(!D[today])D[today]={};D[today][h.id]=!D[today][h.id];
+      const chk=document.getElementById("hc-"+h.id);if(chk)chk.classList.add("pop");
+      sv();rToday();
+    };
+    list.appendChild(btn);
+  });
+  const isLim=!isPrem&&habits.length>=3;
+  const add=document.createElement("button");add.className="add-row";
+  add.innerHTML=`<div class="add-plus">+</div><span>${t("addH")}</span>${isLim?`<span class="pro-pill">PRO</span>`:""}`;
+  add.onclick=()=>isLim?om("up"):openAdd();
+  list.appendChild(add);
+}
+
+function saveNote(){
+  const today=tdK();if(!D[today])D[today]={};
+  D[today].note=document.getElementById("noteTA").value;D[today].mood=mood;sv();
+  const b=document.getElementById("saveBtn");
+  b.textContent=t("saved");b.style.background="linear-gradient(135deg,#059669,#10b981)";
+  setTimeout(()=>{b.textContent=t("saveN");b.style.background="";},2000);
+  rJournal();
+}
+
+/* ── NAV ── */
+function gv(v){
+  document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(e=>e.classList.remove("active"));
+  const el=document.getElementById("v-"+v);el.classList.add("active");
+  document.getElementById("nb-"+v).classList.add("active");
+  if(v==="month")rMonth();if(v==="stats")rStats();if(v==="journal")rJournal();if(v==="recap")rRecap();
+}
+function updateNav(){
+  document.getElementById("nb-today").textContent=t("today");document.getElementById("nb-month").textContent=t("month");
+  document.getElementById("nb-stats").textContent=t("stats");document.getElementById("nb-journal").textContent=t("journal");
+  const recapEl=document.getElementById("nb-recap");if(recapEl)recapEl.textContent=t("recap");
+}
+function om(n){document.getElementById("mo-"+n).classList.add("open");}
+function cm(n){document.getElementById("mo-"+n).classList.remove("open");}
+
+/* ── MONTH ── */
+function cMonth(dir){const n=mOff+dir;if(n>0)return;mOff=n;selDay=null;rMonth();}
+function rMonth(){
+  const m=mkK(mOff);document.getElementById("mTitle").textContent=mkL(m);
+  document.getElementById("mNext").style.opacity=mOff<0?"1":"0.3";
+  const[cy,cm3]=m.split("-").map(Number);const days=new Date(cy,cm3,0).getDate();
+  const ents=Object.entries(D).filter(([k])=>k.startsWith(m));
+  const avg=ents.length?Math.round(ents.reduce((s,[,d])=>s+dPct(d),0)/ents.length):0;
+  const moods2=ents.map(([,d])=>d.mood).filter(x=>x!=null);const am=moods2.length?Math.round(moods2.reduce((a,b)=>a+b,0)/moods2.length):null;
+  const mA=document.getElementById("mAvg");mA.textContent=avg+"%";mA.style.color=pcHex(avg);
+  document.getElementById("mMood").textContent=am!=null?MOODS[am]:"—";
+  document.getElementById("mAvgL").textContent=t("avg");document.getElementById("mMoodL").textContent=t("mAvg");
+  document.getElementById("calT").textContent=t("cal");document.getElementById("byHT").textContent=t("byH");
+  const today=tdK();const grid=document.getElementById("calGrid");grid.innerHTML="";
+  for(let i=1;i<=days;i++){
+    const dStr=String(i).padStart(2,"0"),key=m+"-"+dStr;
+    const dd=D[key]||{},pct=dPct(dd);
+    const isToday=key===today,isFut=key>today,isSel=selDay===key,hasN=!!dd.note;
+    const el=document.createElement("div");el.className="cal-day"+(isToday?" today":isFut?" future":isSel?" selected":"");
+    if(!isFut&&D[key]){const rgb=pct>=85?"5,150,105":pct>=50?"217,119,6":"220,38,38";el.style.background=`rgba(${rgb},${0.1+pct/300})`;el.style.color=pcHex(pct);}
+    el.innerHTML=i+(hasN?`<div class="cal-dot"></div>`:"");
+    el.onclick=()=>{if(isFut)return;selDay=selDay===key?null:key;rMonth();};
+    grid.appendChild(el);
+  }
+  const dw=document.getElementById("detailWrap");
+  if(selDay&&D[selDay]){
+    const d=D[selDay]||{};dw.style.display="block";
+    let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:13px;font-weight:800;color:var(--accent)">${fmtD(selDay)}</div>${d.mood!=null?`<div style="font-size:20px">${MOODS[d.mood]}</div>`:""}</div><div>`;
+    habits.forEach(hb=>{h+=`<span class="tag${d[hb.id]?" done":""}" style="${d[hb.id]?"background:"+hb.color+";color:#fff":""}">${hb.emoji} ${hb.name}</span>`;});
+    h+="</div>";
+    if(d.note)h+=`<div class="detail-note">"${d.note}"</div>`;
+    dw.innerHTML=h;
+  }else dw.style.display="none";
+  const mb=document.getElementById("mBreak");mb.innerHTML="";
+  habits.forEach(hb=>{const dc=ents.filter(([,d])=>d[hb.id]).length;const pct=ents.length?Math.round(dc/ents.length*100):0;mb.innerHTML+=`<div class="mini-row"><div class="mini-top"><span class="mini-name">${hb.emoji} ${hb.name}</span><span class="mini-pct" style="color:${hb.color}">${pct}%</span></div><div class="mini-track"><div class="mini-fill" style="width:${pct}%;background:${hb.color}"></div></div></div>`;});
+}
+
+/* ── STATS ── */
+function rStats(){
+  const all=Object.entries(D),total=all.length;
+  const perf=all.filter(([,d])=>dPct(d)===100).length;
+  const gAvg=total?Math.round(all.reduce((s,[,d])=>s+dPct(d),0)/total):0;
+  const allM=all.map(([,d])=>d.mood).filter(x=>x!=null);const gM=allM.length?Math.round(allM.reduce((a,b)=>a+b,0)/allM.length):null;
+  const bs=getBestStreak();
+  ["gViewT","h30T","m30T","progT"].forEach((id,i)=>{const keys=["gView","l30","l30","prog2"];document.getElementById(id).textContent=["📊 ","📈 ","💭 ","🏅 "][i]+(t(keys[i]).toUpperCase());});
+  document.getElementById("todayLbl").textContent=t("tShort");
+  document.getElementById("gStats").innerHTML=`
+    <div class="stat-box"><div class="stat-val" style="color:${pcHex(gAvg)}">${gAvg}%</div><div class="stat-lbl">MOYENNE</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--accent)">${total}</div><div class="stat-lbl">${t("tDays").toUpperCase()}</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--warning)">${perf}</div><div class="stat-lbl">${t("pDays").toUpperCase()}</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--warning)">${bs}🔥</div><div class="stat-lbl">${t("bStreak").toUpperCase()}</div></div>
+    <div class="stat-box"><div class="stat-val">${gM!=null?MOODS[gM]:"—"}</div><div class="stat-lbl">${t("gMood").toUpperCase()}</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--accent)">${habits.length}</div><div class="stat-lbl">${t("hCount").toUpperCase()}</div></div>`;
+  const l30=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(29-i));const k=d.toISOString().split("T")[0];return{pct:dPct(D[k]),mood:D[k]?.mood??null};});
+  document.getElementById("hChart").innerHTML=l30.map(d=>`<div class="chart-bar" style="background:${d.pct>0?pcHex(d.pct):"var(--border)"};height:${Math.max(d.pct,3)}%;flex:1;border-radius:3px 3px 0 0"></div>`).join("");
+  document.getElementById("mChart").innerHTML=l30.map(d=>`<div class="chart-bar" style="background:${d.mood!=null?(d.mood>=4?"#059669":d.mood>=2?"#d97706":"#dc2626"):"var(--border)"};height:${d.mood!=null?Math.round((d.mood/6)*100):3}%;flex:1;border-radius:3px 3px 0 0"></div>`).join("");
+  const ah=document.getElementById("allH");ah.innerHTML="";
+  habits.forEach(hb=>{const dc=all.filter(([,d])=>d[hb.id]).length;const pct=total?Math.round(dc/total*100):0;ah.innerHTML+=`<div class="mini-row"><div class="mini-top"><span class="mini-name">${hb.emoji} ${hb.name}</span><span class="mini-pct" style="color:${hb.color}">${pct}%</span></div><div class="mini-track"><div class="mini-fill" style="width:${pct}%;background:${hb.color}"></div></div></div>`;});
+}
+
+/* ── JOURNAL ── */
+function rJournal(){
+  const jl=document.getElementById("jList");
+  const ents=Object.entries(D).filter(([,d])=>d.note).sort(([a],[b])=>b.localeCompare(a));
+  if(!ents.length){
+    jl.innerHTML=`<div style="background:var(--accent-soft);border-radius:16px;padding:16px;border:1px solid var(--border2);margin-bottom:16px"><div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:5px">📔 ${t("jIntroTitle")}</div><div style="font-size:13px;font-weight:500;color:var(--text2);line-height:1.6">${t("jIntroText")}</div></div><div class="empty"><div class="empty-icon">✍️</div><div class="empty-title">${t("noN")}</div><div style="font-size:13px;font-weight:500;color:var(--muted)">${t("startW")}</div></div>`;
+    return;
+  }
+  jl.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:14px;letter-spacing:0.5px">${ents.length} ${lang==="fr"?"entrée(s) dans ton journal":"journal entry(ies)"}</div>`;
+  jl.innerHTML+=ents.map(([key,d],i)=>{const pct=dPct(d);return`<div class="j-card" style="border-left-color:${JCOLORS[i%JCOLORS.length]}"><div class="j-top"><div><div class="j-date">${fmtD(key)}</div><div class="j-mood">${d.mood!=null?MOODS[d.mood]+" · ":""}<span style="font-weight:800;color:${pcHex(pct)}">${pct}%</span></div></div></div><div class="j-text">"${d.note}"</div></div>`;}).join("");
+}
+
+/* ── ADD HABIT ── */
+function openAdd(){
+  document.getElementById("addT").textContent=t("newH");document.getElementById("nLbl").textContent=t("hName").toUpperCase();
+  document.getElementById("addCancel").textContent=t("cancel");document.getElementById("addSave").textContent=t("save");
+  document.getElementById("nInput").value="";document.getElementById("freqLbl").textContent=t("freqLbl");
+  nEmoji="🔥";nColor=COLORS[0];newFreq=7;
+  const eg=document.getElementById("eGrid");eg.innerHTML="";
+  EMOJIS.forEach(e=>{const b=document.createElement("button");b.className="emo"+(nEmoji===e?" sel":"");b.textContent=e;b.onclick=()=>{nEmoji=e;document.querySelectorAll(".emo").forEach(el=>el.classList.toggle("sel",el.textContent===e));};eg.appendChild(b);});
+  const cg=document.getElementById("cGrid");cg.innerHTML="";
+  COLORS.forEach(c=>{const b=document.createElement("button");b.className="col-opt"+(nColor===c?" sel":"");b.style.background=c;b.setAttribute("data-c",c);b.onclick=()=>{nColor=c;document.querySelectorAll(".col-opt").forEach(el=>el.classList.toggle("sel",el.getAttribute("data-c")===c));};cg.appendChild(b);});
+  const fr=document.getElementById("addFreqRow");fr.innerHTML="";
+  [1,2,3,4,5,6,7].forEach(n=>{const b=document.createElement("button");b.className="ob-freq-btn"+(newFreq===n?" sel":"");b.textContent=n;b.onclick=()=>{newFreq=n;document.querySelectorAll("#addFreqRow .ob-freq-btn").forEach(el=>el.classList.toggle("sel",parseInt(el.textContent)===n));};fr.appendChild(b);});
+  om("add");
+}
+function doAdd(){
+  const name=document.getElementById("nInput").value.trim();if(!name)return;
+  if(!isPrem&&habits.length>=3){cm("add");om("up");return;}
+  habits.push({id:uid(),name,emoji:nEmoji,color:nColor,weeklyTarget:newFreq});sv();cm("add");rToday();
+}
+function goPrem(){isPrem=true;sv();document.getElementById("proTag").style.display="flex";document.getElementById("nb-recap").style.display="block";cm("up");rToday();}
+
+/* ── SETTINGS ── */
+function openSettings(){
+  document.getElementById("setT").textContent=t("settings");document.getElementById("setLL").textContent=t("lang");
+  document.getElementById("setTL").textContent=t("theme");document.getElementById("setHL").textContent=t("myH");
+  document.getElementById("upT").textContent=t("upT");document.getElementById("upS").textContent=t("upS");
+  document.getElementById("upBtn").textContent=t("upBtn");document.getElementById("upNo").textContent=t("upNo");
+  document.getElementById("upF").innerHTML=t("feats").map(f=>`<div class="up-feat"><span>${f}</span></div>`).join("");
+  const ls=document.getElementById("langSeg");ls.innerHTML="";
+  ["fr","en"].forEach(l=>{const b=document.createElement("button");b.className="seg-btn"+(lang===l?" active":"");b.textContent=l==="fr"?"🇫🇷 Français":"🇬🇧 English";b.onclick=()=>{lang=l;sv();rAll();openSettings();};ls.appendChild(b);});
+  const ts=document.getElementById("themeSeg");ts.innerHTML="";
+  ["light","dark"].forEach(th=>{const b=document.createElement("button");b.className="seg-btn"+(thm===th?" active":"");b.textContent=th==="light"?"☀️ "+t("light"):"🌙 "+t("dark");b.onclick=()=>{thm=th;sv();applyTheme();openSettings();};ts.appendChild(b);});
+  const hl=document.getElementById("habList");hl.innerHTML="";
+  habits.forEach(h=>{const row=document.createElement("div");row.className="hab-row";row.innerHTML=`<div style="width:38px;height:38px;border-radius:11px;background:${h.color}18;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${h.emoji}</div><div style="flex:1"><div style="font-size:14px;font-weight:700;color:var(--text)">${h.name}</div><div style="font-size:11px;font-weight:600;color:var(--muted)">${h.weeklyTarget||7}×/sem</div></div>${habits.length>1?`<button onclick="delH('${h.id}')" class="btn btn-r" style="padding:7px 10px;font-size:12px">${t("del")}</button>`:""}`;hl.appendChild(row);});
+  const ps=document.getElementById("premSec");ps.innerHTML=isPrem?`<div style="text-align:center;font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">✦ Premium activé</div>`:`<button class="save-btn" onclick="cm('set');om('up')">✨ ${t("upT")}</button>`;
+  om("set");
+}
+function delH(id){habits=habits.filter(h=>h.id!==id);sv();openSettings();rToday();}
+
+/* ── AI RECAP ── */
+
+function getAvgMoodWeek(ws){const m=getWeekDays(ws).map(k=>D[k]?.mood).filter(x=>x!=null);return m.length?Math.round(m.reduce((a,b)=>a+b,0)/m.length*10)/10:null;}
+function getJournalWeek(ws){return getWeekDays(ws).map(k=>D[k]?.note).filter(Boolean);}
+
+async function generateRecap(ws){
+  if(recaps[ws])return recaps[ws].message;
+  const wScore=getWeekScore(ws);
+  const avgMood=getAvgMoodWeek(ws);
+  const notes=getJournalWeek(ws);
+  const habitData=habits.map(h=>({name:h.name,emoji:h.emoji,count:getHabWeekCount(h.id,ws),target:h.weeklyTarget||7}));
+  const name=userProfile.name||"";
+  const moodLabel=avgMood!=null?["😩","😔","😐","🙂","😊","😄","🤩"][Math.round(avgMood)]:"";
+  const prompt=lang==="fr"
+    ?`Tu es un coach bienveillant pour l'app My Discipline. Génère un bilan hebdomadaire chaleureux et personnalisé pour ${name||"l'utilisateur"}.
+
+Données :
+- Score global : ${wScore}%
+- Humeur moyenne : ${avgMood!=null?moodLabel+" ("+avgMood+"/6)":"non renseignée"}
+- Habitudes : ${habitData.map(h=>h.emoji+" "+h.name+" : "+h.count+"/"+h.target).join(", ")}
+${notes.length?'- Journal : "'+notes.slice(0,2).join('" / "') +'"':""}
+
+Règles : commence par "Bonjour ${name||""} 👋", sois humain et direct, mentionne les habitudes par nom, félicite si >75%, encourage si <50%, termine par une phrase de motivation. 4-5 phrases max, prose fluide, pas de listes.`
+    :`You are a caring coach for My Discipline app. Generate a warm personalized weekly recap for ${name||"the user"}.
+
+Data:
+- Overall score: ${wScore}%
+- Avg mood: ${avgMood!=null?moodLabel+" ("+avgMood+"/6)":"not recorded"}
+- Habits: ${habitData.map(h=>h.emoji+" "+h.name+": "+h.count+"/"+h.target).join(", ")}
+${notes.length?'- Journal: "'+notes.slice(0,2).join('" / "')+'"':""}
+
+Rules: start with "Hello ${name||""} 👋", be human and direct, mention habits by name, congratulate if >75%, encourage if <50%, end with motivational sentence. Max 4-5 sentences, flowing prose.`;
+
+  try{
+    const resp=await fetch("/.netlify/functions/recap",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt,lang})
+    });
+    const data=await resp.json();
+    const message=data.content?.[0]?.text||"";
+    if(message){
+      const wEnd=new Date(ws);wEnd.setDate(wEnd.getDate()+6);
+      recaps[ws]={message,score:wScore,mood:avgMood,start:ws,end:wEnd.toISOString().split("T")[0],habits:habitData};
+      sv();rRecap();return message;
+    }
+  }catch(e){console.error(e);}
+  return null;
+}
+
+function checkSundayRecap(){
+  if(!isPrem)return;
+  const now=new Date();
+  const lastWs=getWeekStart(new Date(Date.now()-7*86400000).toISOString().split("T")[0]);
+  if(!recaps[lastWs]&&Object.keys(D).some(k=>k.startsWith(lastWs))){generateRecap(lastWs);}
+  if(now.getDay()===0){const ws=getWeekStart(tdK());if(!recaps[ws]&&Object.keys(D).some(k=>k.startsWith(ws)))generateRecap(ws);}
+}
+
+function scheduleSundayNotif(){
+  if(!isPrem||!("Notification"in window)||Notification.permission!=="granted")return;
+  const now=new Date(),target=new Date();
+  const daysLeft=(7-now.getDay())%7||7;
+  target.setDate(now.getDate()+daysLeft);target.setHours(20,0,0,0);
+  setTimeout(async()=>{
+    const ws=getWeekStart(tdK());
+    const msg=await generateRecap(ws);
+    if(msg){try{new Notification("My Discipline ✨",{body:msg.slice(0,120)+"..."});}catch(e){}}
+    scheduleSundayNotif();
+  },target-now);
+}
+
+async function generateRecapAndShow(ws){
+  const btn=document.querySelector("[data-recap-btn='"+ws+"']");
+  if(btn){btn.disabled=true;btn.innerHTML='<div class="recap-loading"><div class="recap-spinner"></div>'+t("recapLoading")+"</div>";}
+  await generateRecap(ws);rRecap();
+}
+
+function fmtWeekRange(ws,we){
+  return fmtDs(ws)+" — "+fmtDs(we);
+}
+
+function rRecap(){
+  const el=document.getElementById("recapContent");if(!el)return;
+  if(!isPrem){
+    el.innerHTML=`<div style="text-align:center;padding:40px 20px">
+      <div style="font-size:52px;margin-bottom:14px">✨</div>
+      <div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px">${lang==="fr"?"Bilan hebdomadaire IA":"AI Weekly Recap"}</div>
+      <div style="font-size:13px;font-weight:500;color:var(--muted);line-height:1.7;margin-bottom:10px">${lang==="fr"?"Chaque semaine, un message chaleureux et personnalisé":"Every week, a warm personalized message"}</div>
+      <div style="background:var(--accent-soft);border-radius:16px;padding:16px;border:1px solid var(--border2);margin-bottom:22px;text-align:left">
+        ${["✦ "+t("feats")[0],"✦ "+t("feats")[1],"✦ "+t("feats")[2]].map(f=>'<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:7px">'+f+"</div>").join("")}
+      </div>
+      <button class="save-btn" onclick="om('up')" style="margin-top:0">✨ ${t("upT")}</button>
+    </div>`;return;
+  }
+
+  const today=tdK();const ws=getWeekStart(today);
+  const wScore=getWeekScore(ws);const wMood=getAvgMoodWeek(ws);
+  const allRecaps=Object.entries(recaps).sort(([a],[b])=>b.localeCompare(a));
+  const wEnd=new Date(ws);wEnd.setDate(wEnd.getDate()+6);
+  const wEndStr=wEnd.toISOString().split("T")[0];
+  const hasCurrentData=Object.keys(D).some(k=>k.startsWith(ws));
+
+  let html=`<div class="recap-card">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">✨ ${t("recapWeek").toUpperCase()}</div>
+    <div class="recap-stats-row">
+      <div class="recap-stat"><div class="recap-stat-val" style="color:${pcHex(wScore)}">${wScore}%</div><div class="recap-stat-lbl">${lang==="fr"?"SEMAINE":"WEEK"}</div></div>
+      <div class="recap-stat"><div class="recap-stat-val">${wMood!=null?["😩","😔","😐","🙂","😊","😄","🤩"][Math.round(wMood)]:"—"}</div><div class="recap-stat-lbl">${lang==="fr"?"HUMEUR":"MOOD"}</div></div>
+      <div class="recap-stat"><div class="recap-stat-val" style="color:var(--accent)">${getWeekDays(ws).filter(k=>D[k]).length}/7</div><div class="recap-stat-lbl">${lang==="fr"?"JOURS":"DAYS"}</div></div>
+    </div>
+    ${recaps[ws]?`<div class="recap-msg">${recaps[ws].message}</div>`:hasCurrentData?`<button class="save-btn" data-recap-btn="${ws}" onclick="generateRecapAndShow('${ws}')" style="margin-top:0">✨ ${t("recapGenerate")}</button>`:`<div style="font-size:13px;color:var(--muted);text-align:center;padding:10px 0">${lang==="fr"?"Commence à enregistrer tes habitudes pour générer ton bilan.":"Start tracking your habits to generate your recap."}</div>`}
+  </div>`;
+
+  if(allRecaps.filter(([k])=>k!==ws).length>0){
+    html+=`<div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">${t("recapPast").toUpperCase()}</div>`;
+    allRecaps.filter(([k])=>k!==ws).forEach(([wk,r])=>{
+      html+=`<div class="recap-card" style="margin-bottom:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-size:13px;font-weight:800;color:var(--text)">${fmtWeekRange(r.start,r.end)}</div>
+          <div style="font-size:12px;font-weight:700;color:${pcHex(r.score)}">${r.score}% ${r.mood!=null?["😩","😔","😐","🙂","😊","😄","🤩"][Math.round(r.mood)]:""}</div>
+        </div>
+        <div class="recap-msg">${r.message}</div>
+      </div>`;
+    });
+  }
+
+  if(!hasCurrentData&&allRecaps.length===0){
+    html=`<div class="empty"><div class="empty-icon">✨</div><div class="empty-title">${t("recapEmpty")}</div><div style="font-size:13px">${t("recapEmptySub")}</div></div>`;
+  }
+  el.innerHTML=html;
+}
+
+function rAll(){rToday();rMonth();rStats();rJournal();if(isPrem)rRecap();document.getElementById("hDate").textContent=fmtD(tdK());updateNav();}
+
+/* ── INIT ── */
+ld();applyTheme();
+if(onboardingDone){launchApp();}else{document.getElementById("onboarding").style.display="flex";initOb();}
+</script>
+</body>
+</html>
